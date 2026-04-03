@@ -52,6 +52,7 @@ core = "pulpcore.cli.core"
 file = "pulpcore.cli.file"
 python = "pulpcore.cli.python"
 rpm = "pulpcore.cli.rpm"
+rust = "pulpcore.cli.rust"
 
 [dependency-groups]
 dev = [
@@ -280,6 +281,7 @@ markers = [
   "pulp_container: pulp_container tests",
   "pulp_rpm: pulp_rpm tests",
   "pulp_python: pulp_python tests",
+  "pulp_rust: pulp_rust tests",
 ]
 
 [tool.mypy]
