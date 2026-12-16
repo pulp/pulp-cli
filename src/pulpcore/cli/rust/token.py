@@ -13,7 +13,6 @@ from pulp_cli.generic import (
     pass_pulp_context,
     pulp_group,
     resource_option,
-    show_command,
 )
 
 translation = get_translation(__package__)
@@ -50,6 +49,5 @@ def token(ctx: click.Context, pulp_ctx: PulpCLIContext, /) -> None:
 
 
 token.add_command(list_command())
-token.add_command(show_command(decorators=lookup_options))
 token.add_command(create_command(decorators=create_options))
 token.add_command(destroy_command(decorators=lookup_options))
