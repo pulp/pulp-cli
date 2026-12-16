@@ -87,7 +87,12 @@ class PulpContainerRemoteContext(PulpRemoteContext):
     ENTITIES = _("container remotes")
     HREF = "container_container_remote_href"
     ID_PREFIX = "remotes_container_container"
-    NULLABLES = PulpRemoteContext.NULLABLES | {"include_tags", "exclude_tags"}
+    NULLABLES = PulpRemoteContext.NULLABLES | {
+        "include_tags",
+        "exclude_tags",
+        "includes",
+        "excludes",
+    }
     NEEDS_PLUGINS = [PluginRequirement("container", specifier=">=2.19.0")]
     CAPABILITIES = {"roles": []}
 

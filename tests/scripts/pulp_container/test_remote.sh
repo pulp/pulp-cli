@@ -16,5 +16,10 @@ cleanup
 expect_succ pulp container remote list
 
 expect_succ pulp container remote create --name "cli_test_container_remote" --upstream-name "hello" --url "$FILE_REMOTE_URL"
+if pulp debug has-plugin --name "container" --specifier ">=2.28.0"
+then
+  expect_succ pulp container remote update --remote "cli_test_container_remote" \
+    --includes '["latest", "v*"]' --excludes '["v*-rc*"]'
+fi
 expect_succ pulp container remote list
 expect_succ pulp container remote destroy --remote "cli_test_container_remote"
