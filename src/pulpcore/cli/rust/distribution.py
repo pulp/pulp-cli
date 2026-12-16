@@ -22,6 +22,7 @@ from pulp_cli.generic import (
     pulp_labels_option,
     pulp_option,
     resource_option,
+    role_command,
     show_command,
     type_option,
     update_command,
@@ -84,6 +85,11 @@ update_options = [
         default=None,
         help=_("Allow publishing crates via ``cargo publish``."),
     ),
+    pulp_option(
+        "--cargo-auth-required/--no-cargo-auth-required",
+        default=None,
+        help=_("Require Cargo authentication for index and crate downloads."),
+    ),
 ]
 create_options = common_distribution_create_options + update_options
 
@@ -95,3 +101,4 @@ distribution.add_command(
 )
 distribution.add_command(destroy_command(decorators=lookup_options))
 distribution.add_command(label_command(decorators=nested_lookup_options))
+distribution.add_command(role_command(decorators=lookup_options))
