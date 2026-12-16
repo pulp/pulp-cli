@@ -1,5 +1,6 @@
 import click
 
+from pulp_glue.common.context import PluginRequirement
 from pulp_glue.common.i18n import get_translation
 from pulp_glue.container.context import PulpContainerRemoteContext
 
@@ -14,6 +15,7 @@ from pulp_cli.generic import (
     load_json_callback,
     name_option,
     pulp_group,
+    pulp_option,
     remote_filter_options,
     remote_lookup_option,
     role_command,
@@ -41,6 +43,18 @@ remote_options = [
     ),
     click.option("--include-tags", callback=load_json_callback),
     click.option("--exclude-tags", callback=load_json_callback),
+    pulp_option(
+        "--includes",
+        callback=load_json_callback,
+        help=_("JSON list of tag patterns or manifest digests to include during sync."),
+        needs_plugins=[PluginRequirement("container", specifier=">=2.28.0")],
+    ),
+    pulp_option(
+        "--excludes",
+        callback=load_json_callback,
+        help=_("JSON list of tag patterns to exclude during sync."),
+        needs_plugins=[PluginRequirement("container", specifier=">=2.28.0")],
+    ),
 ]
 remote_create_options = (
     common_remote_create_options + remote_options + [click.option("--upstream-name", required=True)]
